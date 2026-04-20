@@ -1,77 +1,4 @@
-// import React from 'react';
-// import Button from '../ui/Button';
-// import fire from '../../assets/fire.png'
-// import mail from '../../assets/mail.png'
-
-// const Footer = ({ onModalOpen }) => {
-//   const currentYear = new Date().getFullYear();
-
-//   return (
-//     <footer className=" pt-60">
-//       <div className="px-8 max-w-[1400px] mx-auto">
-//         {/* CTA Section */}
-//         <div className="text-center mb-16">
-//           <h2 className="text-8xl text-[#161616] font-semibold mb-8">Let's Get Hyped!</h2>
-//           <div className="flex gap-4 justify-center flex-wrap">
-
-//             <Button text={"Mail ons direct"} textColor={"#161616"} borderColor={"#161616"}  background={"#ffffff"} iconBackground={"#161616"} icon={mail} variant="primary"/>
-//             <Button text={"Get Results"} textColor={"#ffffff"}  background={"#FA5424"} iconBackground={"#ffffff"} icon={fire} variant="primary"/>
-              
-
-//           </div>
-//         </div>
-
-//         {/* Footer Info */}
-//         <div className="bg-black text-white rounded-3xl overflow-hidden">
-//           <div className="p-8 lg:p-12">
-//             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-//               {/* Sitemap */}
-//               <div className="flex flex-col gap-4">
-//                 <a href="/expertises" className="text-white no-underline hover:opacity-80">Expertises</a>
-//                 <a href="/work" className="text-white no-underline hover:opacity-80">Work</a>
-//                 <a href="/about" className="text-white no-underline hover:opacity-80">About</a>
-//                 <a href="/contact" className="text-white no-underline hover:opacity-80">Contact</a>
-//               </div>
-
-//               {/* Social Links */}
-//               <div>
-//                 <div className="font-bold mb-4">Follow us</div>
-//                 <div className="flex gap-4">
-//                   <a href="https://www.linkedin.com/company/gethypednl/" target="_blank" rel="noopener noreferrer" className="text-white hover:opacity-80">LinkedIn</a>
-//                   <a href="https://www.tiktok.com/@gethyped.nl" target="_blank" rel="noopener noreferrer" className="text-white hover:opacity-80">TikTok</a>
-//                   <a href="https://www.instagram.com/gethyped.nl/" target="_blank" rel="noopener noreferrer" className="text-white hover:opacity-80">Instagram</a>
-//                   <a href="https://www.youtube.com/@gethypednl" target="_blank" rel="noopener noreferrer" className="text-white hover:opacity-80">YouTube</a>
-//                 </div>
-//               </div>
-
-//               {/* Contact Info */}
-//               <div>
-//                 <div className="font-bold mb-4">Contact</div>
-//                 <a href="mailto:info@gethyped.nl" className="block text-white no-underline mb-2 hover:opacity-80">info@gethyped.nl</a>
-//                 <a href="tel:+31615337496" className="block text-white no-underline mb-4 hover:opacity-80">+31 6 1533 7496</a>
-//                 <div className="font-bold mb-2">Adres</div>
-//                 <a href="#" className="text-white no-underline hover:opacity-80">
-//                   Beltrumsestraat 6, <br/>7141 AL Groenlo
-//                 </a>
-//               </div>
-//             </div>
-
-//             {/* Copyright */}
-//             <div className="mt-12 text-center text-sm opacity-70">
-//               <div>© {currentYear} Get Hyped</div>
-//             </div>
-//           </div>
-//         </div>
-//       </div>
-//     </footer>
-//   );
-// };
-
-// export default Footer;
-
-
-
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Button from '../ui/Button';
 import fire from '../../assets/fire.png'
 import mail from '../../assets/mail.png'
@@ -90,11 +17,72 @@ const Footer = () => {
     { href: '/', label: 'Contact' },
   ];
 
+  const images=[
+    "https://cdn.prod.website-files.com/6848603da8e6ac95794b7498/684c3404e57460370b97757c_7719b29e960423bac19acd325c901392_gh-logo-blue.svg",
+    "https://cdn.prod.website-files.com/6848603da8e6ac95794b7498/684c3415233f03ab6c1143fa_gh-logo-pink.svg",
+    "https://cdn.prod.website-files.com/6848603da8e6ac95794b7498/684c3415e192971624995445_gh-logo-green.svg",
+    "https://cdn.prod.website-files.com/6848603da8e6ac95794b7498/684c3415b3eecf81e4b1d9a7_gh-logo-red.svg"
+  ]
+
+
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [imgIndex, setImgIndex] = useState(0);
+  const [lastPos, setLastPos] = useState({ x: 0, y: 0 });
+  const [isVisible, setIsVisible] = useState(false);
+
+  const timerRef = useRef(null);
+
+  const handleMouseMove = (e) => {
+    const { clientX, clientY } = e;
+    setMousePos({ x: clientX, y: clientY });
+    setIsVisible(true); 
+
+    const distance = Math.hypot(clientX - lastPos.x, clientY - lastPos.y);
+    if (distance > 70) {
+      setImgIndex((prev) => (prev + 1) % images.length);
+      setLastPos({ x: clientX, y: clientY });
+    }
+
+    if (timerRef.current) clearTimeout(timerRef.current);
+    
+    timerRef.current = setTimeout(() => {
+      setIsVisible(false);
+    }, 200); 
+  };
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+
   return (
-    <footer className="bg-[#F2EDE4] pt-32 pb-10 font-sans">
-      <div className="max-w-[1400px] mx-auto px-8">
-        
-        {/* Call to Action Section */}
+    <footer className="bg-[#F2EDE4] pt-32 pb-10 font-sans relative overflow-hidden"
+    
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setIsVisible(false)}
+    >
+
+        <div 
+        className={`fixed pointer-events-none z-50 transition-all duration-500 ease-out ${
+          isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
+        }`}
+        style={{
+          left: mousePos.x,
+          top: mousePos.y,
+          transform: `translate(-50%, -50%)`,
+        }}
+      >
+        <img 
+          src={images[imgIndex]} 
+          alt="floating logo" 
+          className="w-32 h-auto" 
+        />
+      </div>
+
+      <div className="max-w-[1400px] mx-auto px-8 relative z-10">
+
         <div className="text-center mb-40">
           <h2 className="text-7xl md:text-8xl text-[#161616] font-bold mb-10 tracking-tight">
             Let's Get Hyped!
@@ -120,15 +108,12 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom Section with Slanted Background */}
         <div className="relative bg-[#E8E2D6] rounded-tl-[20px] rounded-tr-[20px] p-6 md:p-10 flex flex-col md:flex-row justify-between items-end md:items-start">
           
-          {/* Large Slanted Logo Text */}
           <div className="absolute -bottom-0 left-2">
             <img src={logo} alt="Get Hyped Logo" width={300} height={100} className="transform " />
           </div>
 
-          {/* Navigation Pill Links */}
           <div className="flex flex-col gap-4 md:ml-auto mt-10 ">
 
           <div className="flex gap-2 rounded-lg p-1 shadow-sm">
@@ -150,7 +135,6 @@ const Footer = () => {
           </div>
       
 
-            {/* Social Links */}
             <div className="flex items-center gap-4 justify-end">
               <span className="font-bold text-[#161616]">Follow us</span>
               <div className="flex gap-3">
@@ -162,14 +146,12 @@ const Footer = () => {
               </div>
             </div>
             
-            {/* Copyright and Credits */}
             <div className="flex gap-8 text-xs text-[#161616]/60 mt-4 justify-end">
                 <span>© {currentYear} Get Hyped</span>
                 <span className='hover:text-[#FA5424]'> © Design by Dylan</span>
             </div>
           </div>
 
-          {/* Contact Details */}
           <div className="text-[#161616] text-right md:w-64 mt-10">
             <div className="mb-6">
               <h4 className="font-bold mb-1">Contact</h4>
@@ -188,7 +170,6 @@ const Footer = () => {
             <a href="/privacy" className="text-xs opacity-60 hover:text-[#FA5424] cursor-pointer">Privacyvoorwaarden</a>
           </div>
 
-          {/* Circular Badge (The 'GH' stamp) */}
           <div className="absolute -top-12 right-12 w-24 h-24 bg-[#E8B9D6] rounded-full flex items-center justify-center border-2 border-dashed border-black animate-spin-slow">
              <div className="text-center font-bold leading-none">
                 <div className="text-xl">GH</div>
@@ -196,8 +177,10 @@ const Footer = () => {
           </div>
         </div>
       </div>
+
     </footer>
   );
 };
 
 export default Footer;
+

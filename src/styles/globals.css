@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Hide scrollbar */
 ::-webkit-scrollbar {
   display: none;
 }
@@ -23,18 +22,15 @@ body {
   outline: none;
 }
 
-/* Lenis smooth scroll */
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
 
-/* Preloader animation */
 @keyframes widthProgress {
   0% { width: 0%; }
   100% { width: 100%; }
 }
 
-/* Marquee animation */
 @keyframes translateX {
   to {
     transform: translateX(-100%);
@@ -46,7 +42,6 @@ body {
   animation-play-state: paused;
 }
 
-/* Hero cards responsive margins */
 @media (min-width: 992px) {
   .results-card:not(:first-child) {
     margin-left: -10vw;
@@ -66,7 +61,6 @@ body {
   }
 }
 
-/* Hide utility classes */
 .hide-mobile {
   display: none;
 }
@@ -87,7 +81,6 @@ body {
   }
 }
 
-/* Custom container classes */
 .container-col-12 {
   max-width: 1400px;
   margin-left: auto;
@@ -95,7 +88,6 @@ body {
 }
 
 
-/* Custom spring animation keyframes */
 @keyframes springUp {
   0% {
     transform: translateY(0);
@@ -126,12 +118,10 @@ body {
   }
 }
 
-/* Hover animation classes */
 .nav-link-hover {
   transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
-/* Rotate animation for CTA button */
 @keyframes gentleRotate {
   0% {
     transform: rotate(0deg);

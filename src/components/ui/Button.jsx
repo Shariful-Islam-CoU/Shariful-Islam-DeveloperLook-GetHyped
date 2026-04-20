@@ -2,11 +2,12 @@ import React from 'react';
 
 const Button = ({ 
   text,
-  textColor = '#ffffff',
+  textColor ,
   icon,
   iconText,
-  background = '#000000',
-  iconBackground = '#ffffff',
+  iconTextColor,
+  background ,
+  iconBackground ,
   borderColor,
   children, 
   onClick, 
@@ -46,7 +47,7 @@ const Button = ({
           :
 
           (
-            <p style={{ color: textColor }}>{iconText || icon}</p>
+            <p style={{ color: iconTextColor }}>{iconText || icon}</p>
           )
         }
           

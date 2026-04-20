@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import logo from '../../assets/logo.png';
 import fire from "../../assets/fire.png";
+import Button from '../ui/Button';
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -27,16 +28,13 @@ const Navigation = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Handle scroll hide/show animation
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       
-      // Scrolling down
       if (currentScrollY > lastScrollY && currentScrollY > 100) {
         setIsVisible(false);
       } 
-      // Scrolling up
       else if (currentScrollY < lastScrollY) {
         setIsVisible(true);
       }
@@ -48,7 +46,6 @@ const Navigation = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [lastScrollY]);
 
-  // Prevent body scroll when mobile menu is open
   useEffect(() => {
     if (isMenuOpen) {
       document.body.style.overflow = 'hidden';
@@ -74,7 +71,6 @@ const Navigation = () => {
       }`}
     >
       <div className="flex justify-between items-center max-w-[1400px] mx-auto">
-        {/* Logo */}
         <a href="/" className="inline-block z-[1000] transition-all duration-300">
           <img 
             src={logo} 
@@ -85,7 +81,6 @@ const Navigation = () => {
           />
         </a>
 
-        {/* Desktop Navigation Links - Centered */}
         <div className="hidden lg:flex items-center justify-center absolute left-1/2 transform -translate-x-1/2">
           <div className="flex bg-white rounded-lg p-1 shadow-sm">
             {navLinks.map((link) => (
@@ -106,21 +101,15 @@ const Navigation = () => {
           </div>
         </div>
 
-        {/* Desktop CTA Button */}
-        <div className="hidden lg:block z-10">
-          <button
-            className="group relative flex flex-row bg-[#FCB8FA] p-1 rounded-lg overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-rotate-6 active:rotate-6 hover:scale-105"
-          >
-            <span className="font-medium text-sm m-1 self-center transition-all duration-300 group-hover:scale-110 group-hover:translate-x-1">
-              Get Results
-            </span>
-            <div className="p-1 rounded-lg bg-white transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-105 group-hover:-rotate-18 group-hover:translate-x-1">
-              <img className="m-.5 transition-all duration-300 group-hover:scale-110" src={fire} height={20} width={20} alt="fire" />
-            </div>
-          </button>
-        </div>
+        <Button
+          text={"Get Results"} 
+          textColor={"#161616"} 
+          background={"#FCB8FA"} 
+          iconBackground={"#ffffff"} 
+          icon={fire} 
+          variant="primary"
+        />
 
-        {/* Mobile Menu Button - Pink background, turns white when clicked */}
         <button 
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           className={`lg:hidden relative w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 z-[1000] ${
@@ -137,7 +126,6 @@ const Navigation = () => {
           </div>
         </button>
 
-        {/* Mobile Menu Overlay - Full Screen with FCB8FA background */}
         <div className={`fixed inset-0 bg-[#FCB8FA] transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] z-[999] lg:hidden ${
           isMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
         }`}>
@@ -154,22 +142,18 @@ const Navigation = () => {
                     transform: 'translateY(30px)'
                   }}
                 >
-                  {/* Original text (pink background with black text) */}
                   <span className="rounded-xl absolute inset-0 flex items-center justify-center bg-[#ffffff] transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-full">
                     {link.label}
                   </span>
                   
-                  {/* New text (black background with white text) */}
                   <span className="rounded-xl absolute inset-0 flex items-center justify-center text-white bg-black transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] translate-y-full group-hover:translate-y-0">
                     {link.label}
                   </span>
                   
-                  {/* Invisible placeholder */}
                   <span className="invisible">{link.label}</span>
                 </a>
               ))}
               
-              {/* Mobile CTA Button */}
               <button 
                 onClick={() => {
                   setIsMenuOpen(false);
@@ -194,7 +178,6 @@ const Navigation = () => {
         </div>
       </div>
 
-      {/* Add animation keyframes */}
       <style >{`
         @keyframes slideIn {
           from {

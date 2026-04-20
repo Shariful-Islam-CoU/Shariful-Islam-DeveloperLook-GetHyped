@@ -13,10 +13,8 @@ const Hero = () => {
     const cards = cardsRef.current;
     const cardsLength = cards.length;
     
-    // Store original random transforms for each card
     const originalTransforms = [];
     
-    // Apply random initial tilts to all cards
     cards.forEach((card, idx) => {
       if (!card) return;
       const rotate = (Math.random() - 0.5) * 20;
@@ -30,17 +28,14 @@ const Hero = () => {
       card.style.zIndex = cardsLength - idx;
     });
     
-    // Handle card hover
     const handleCardEnter = (index) => {
       cards.forEach((card, idx) => {
         if (!card) return;
         
         if (idx === index) {
-          // Straighten the hovered card
           card.style.transform = 'rotate(0deg) translate(0px, 0px) scale(1.08)';
           card.style.zIndex = '100';
         } else {
-          // Move other cards away
           const direction = idx > index ? 1 : -1;
           const distance = Math.abs(idx - index);
           const offset = 40 / distance;
@@ -52,7 +47,6 @@ const Hero = () => {
       });
     };
     
-    // Reset all cards
     const handleCardLeave = () => {
       cards.forEach((card, idx) => {
         if (!card) return;
@@ -62,7 +56,6 @@ const Hero = () => {
       });
     };
     
-    // Add event listeners to each card
     cards.forEach((card, idx) => {
       if (!card) return;
       card.addEventListener('mouseenter', () => handleCardEnter(idx));
