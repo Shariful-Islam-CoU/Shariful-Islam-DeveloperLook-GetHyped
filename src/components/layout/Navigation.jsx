@@ -126,11 +126,11 @@ const Navigation = () => {
           </div>
         </button>
 
-        <div className={`fixed inset-0 bg-[#FCB8FA] transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] z-[999] lg:hidden ${
+        <div className={`fixed inset-0  h-full w-full transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] z-[900] lg:hidden ${
           isMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
         }`}>
-          <div className="flex flex-col items-center justify-center h-full px-8">
-            <div className="flex flex-col items-center gap-2 w-full max-w-md">
+          <div className="flex flex-col items-center pt-8 z-[901] h-full px-8">
+            <div className="flex flex-col items-center bg-[#FCB8FA] rounded-lg p-8 gap-2 w-full max-w-md">
               {navLinks.map((link, index) => (
                 <a
                   key={link.label}
@@ -195,3 +195,4 @@ const Navigation = () => {
 };
 
 export default Navigation;
+

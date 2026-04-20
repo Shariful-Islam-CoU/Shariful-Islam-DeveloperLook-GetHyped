@@ -116,25 +116,25 @@ const Clients = () => {
   ];
 
   return (
-    <section ref={clientsRef} className="py-24 overflow-hidden">
-      <div className=" max-w-[450px] ml-8 mb-16">
+    <section ref={clientsRef} className="py-12 md:py-24 overflow-hidden">
+      <div className="max-w-[450px] ml-4 md:ml-8 mb-8 md:mb-16">
         <h2 className="text-2xl sm:text-4xl lg:text-6xl text-[#161616] font-semibold tracking-tighter">
           These brands got hyped.
         </h2>
       </div>
 
-      <div className="relative overflow-hidden p-8">
+      <div className="relative overflow-hidden p-4 md:p-8">
         <div 
-          className="clients-marquee-container flex gap-6 cursor-grab w-max"
+          className="clients-marquee-container flex gap-4 md:gap-6 cursor-grab w-max"
           style={{ userSelect: 'none' }}
         >
           {clients.map((client, idx) => (
             <div 
               key={idx} 
-              className="client-card h-56 w-56 sm:h-64 sm:w-64 border-[1px] border-[#ABA7A1] rounded-2xl flex flex-col items-center justify-center  p-6 transition-shadow "
+              className="client-card h-40 w-40 sm:h-56 sm:w-56 md:h-64 md:w-64 border-[1px] border-[#ABA7A1] rounded-xl md:rounded-2xl flex flex-col items-center justify-center p-4 md:p-6 transition-shadow"
               style={{ willChange: 'transform' }}
             >
-              <span className="font-black text-xl sm:text-2xl text-center leading-tight">
+              <span className="font-black text-base sm:text-xl md:text-2xl text-center leading-tight">
                 {client}
               </span>
             </div>

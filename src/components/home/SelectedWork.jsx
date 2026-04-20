@@ -59,28 +59,28 @@ const SelectedWork = () => {
   ];
 
   return (
-    <section ref={workRef} className="py-24 bg-[#F8F5F0]">
-      <div className="px-8 max-w-[1400px] mx-auto">
+    <section ref={workRef} className="py-12 md:py-24 bg-[#F8F5F0]">
+      <div className="px-4 md:px-8 max-w-[1400px] mx-auto">
         
-        <div className="mb-24 flex flex-col md:flex-row justify-between items-start gap-8">
-          <div className="max-w-[550px] md:ml-20">
-            <h2 className="text-6xl md:text-8xl font-bold mb-6">Content dat scoort.</h2>
-            <p className="text-xl md:text-2xl font-semibold leading-snug text-black">
+        <div className="mb-12 md:mb-24 flex flex-col md:flex-row justify-between items-start gap-6 md:gap-8">
+          <div className="max-w-full md:max-w-[550px] md:ml-20">
+            <h2 className="text-4xl md:text-6xl lg:text-8xl font-bold mb-4 md:mb-6">Content dat scoort.</h2>
+            <p className="text-base md:text-xl lg:text-2xl font-semibold leading-snug text-black">
               Wij vertellen jouw verhaal. Op een manier die écht past bij jouw doelgroep. 
               Met creatieve content die werkt en het verschil maakt.
             </p>
-            <button className="group mt-8 border-2 border-black flex flex-row items-center bg-white px-5 py-2 rounded-xl transition-all hover:-rotate-3 hover:scale-105">
+            <button className="group mt-6 md:mt-8 border-2 border-black flex flex-row items-center bg-white px-4 md:px-5 py-2 rounded-xl transition-all hover:-rotate-3 hover:scale-105">
               <span className="font-bold text-sm mr-3">Bekijk al ons werk</span>
               <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-black text-white">→</div>
             </button>
           </div>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-20 ml-16 mr-16 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-20 items-start">
           {workItems.map((item, idx) => (
             <div 
               key={idx} 
-              className={`sw-item relative w-full aspect-[3/4.2] rounded-[2rem] border-[8px] ${item.borderColor} overflow-hidden shadow-2xl group cursor-pointer ${item.marginTop}`}
+              className={`sw-item relative w-full aspect-[3/4.2] rounded-2xl md:rounded-[2rem] border-4 md:border-[8px] ${item.borderColor} overflow-hidden shadow-xl md:shadow-2xl group cursor-pointer ${item.marginTop}`}
             >
               <a href={item.link} className="block w-full h-full relative">
                 
@@ -88,21 +88,21 @@ const SelectedWork = () => {
                 <video muted loop playsInline autoPlay src={item.video} className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                 <div 
-                  className={`absolute m-4 rounded-3xl bottom-0 left-0 right-0 ${item.badgeColor} p-8 pt-12 transform transition-transform duration-500 group-hover:translate-y-[-5px]`}
+                  className={`absolute m-3 md:m-4 rounded-2xl md:rounded-3xl bottom-0 left-0 right-0 ${item.badgeColor} p-4 md:p-8 pt-8 md:pt-12 transform transition-transform duration-500 group-hover:translate-y-[-5px]`}
                   style={{ 
                     clipPath: 'polygon(0 25%, 100% 0, 100% 100%, 0 100%)'
                   }}
                 >
-                  <div className="absolute top-4 right-6 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg transition-transform group-hover:rotate-45">
-                    <span className="text-black font-bold text-xl">↗</span>
+                  <div className="absolute top-3 md:top-4 right-4 md:right-6 w-8 md:w-10 h-8 md:h-10 bg-white rounded-full flex items-center justify-center shadow-lg transition-transform group-hover:rotate-45">
+                    <span className="text-black font-bold text-lg md:text-xl">↗</span>
                   </div>
                   
                   <div className="relative z-10">
-                    <h3 className="text-white text-lg md:text-xl font-extrabold leading-tight mb-4 pr-10">
+                    <h3 className="text-white text-base md:text-lg lg:text-xl font-extrabold leading-tight mb-2 md:mb-4 pr-8 md:pr-10">
                       {item.title}
                     </h3>
                     
-                    <div className="inline-block  px-4  bg-white/20 backdrop-blur-md rounded-lg text-white   tracking-widest">
+                    <div className="inline-block px-3 md:px-4 bg-white/20 backdrop-blur-md rounded-lg text-white tracking-widest text-sm md:text-base">
                       {item.brand}
                     </div>
                   </div>

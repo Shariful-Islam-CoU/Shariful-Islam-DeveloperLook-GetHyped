@@ -4,24 +4,24 @@ import Button from '../ui/Button';
 const Intro = () => {
   const [isHovered, setIsHovered] = useState(false)
   return (
-    <section className="py-24">
-      <div className="px-8 max-w-[1400px] mx-auto">
-          <div className="lg:col-span-2 mb-12 ml-28">
-            <h2 className="text-5xl font-semibold">
+    <section className="py-12 md:py-24">
+      <div className="px-4 md:px-8 max-w-[1400px] mx-auto">
+          <div className="lg:col-span-2 mb-8 md:mb-12 lg:ml-28">
+            <h2 className="text-2xl md:text-4xl lg:text-5xl font-semibold leading-tight">
               Wij maken content die opvalt. Die <br/>blijft hangen. Die jouw doelgroep <br/>raakt en jouw merk in beweging <br/>brengt. Snel, krachtig en energiek.
             </h2>
           </div>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
           
           <div>
             <img 
               src="https://cdn.prod.website-files.com/6848603da8e6ac95794b7498/6894757aa6dd3f84f6e463a2_Anniek%20Bril.webp" 
-              className=" h-[265px] rounded-2xl"
+              className="h-48 md:h-[265px] w-full object-cover rounded-2xl"
             />
           </div>
           
-          <div className='flex flex-col justify-end'>
-            <p className="text-xl mb-2 font-semibold ">
+          <div className='flex flex-col justify-end mt-4 lg:mt-0'>
+            <p className="text-base md:text-xl mb-4 md:mb-2 font-semibold ">
               We stoppen niet bij mooie plaatjes en vette beelden. We maken het meetbaar. Zo weet je precies wat werkt en wat niet. Nooit meer content zonder strategie. Nooit meer content zonder resultaat.
             </p>
             <Button

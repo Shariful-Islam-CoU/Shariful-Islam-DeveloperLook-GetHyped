@@ -58,7 +58,7 @@ const Footer = () => {
 
 
   return (
-    <footer className="bg-[#F2EDE4] pt-32 pb-10 font-sans relative overflow-hidden"
+    <footer className="bg-[#F2EDE4] pt-16 md:pt-32 pb-6 md:pb-10 font-sans relative overflow-hidden"
     
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setIsVisible(false)}
@@ -81,13 +81,13 @@ const Footer = () => {
         />
       </div>
 
-      <div className="max-w-[1400px] mx-auto px-8 relative z-10">
+      <div className="max-w-[1400px] mx-auto px-4 md:px-8 relative z-10">
 
-        <div className="text-center mb-40">
-          <h2 className="text-7xl md:text-8xl text-[#161616] font-bold mb-10 tracking-tight">
+        <div className="text-center mb-16 md:mb-40">
+          <h2 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl text-[#161616] font-bold mb-6 md:mb-10 tracking-tight">
             Let's Get Hyped!
           </h2>
-          <div className="flex gap-4 justify-center items-center">
+          <div className="flex gap-2 md:gap-4 justify-center items-center flex-wrap">
             <Button 
               text={"Mail ons direct"} 
               textColor={"#161616"} 
@@ -108,20 +108,20 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="relative bg-[#E8E2D6] rounded-tl-[20px] rounded-tr-[20px] p-6 md:p-10 flex flex-col md:flex-row justify-between items-end md:items-start">
+        <div className="relative bg-[#E8E2D6] rounded-tl-[15px] md:rounded-tl-[20px] rounded-tr-[15px] md:rounded-tr-[20px] p-4 md:p-8 lg:p-10 flex flex-col md:flex-row justify-between items-end md:items-start gap-6 md:gap-0">
           
-          <div className="absolute -bottom-0 left-2">
-            <img src={logo} alt="Get Hyped Logo" width={300} height={100} className="transform " />
+          <div className="absolute -bottom-2 md:bottom-0 left-2 hidden md:block">
+            <img src={logo} alt="Get Hyped Logo" width={300} height={100} className="transform" />
           </div>
 
-          <div className="flex flex-col gap-4 md:ml-auto mt-10 ">
+          <div className="flex flex-col gap-3 md:gap-4 md:ml-auto mt-6 md:mt-10 order-3 md:order-1 w-full md:w-auto">
 
-          <div className="flex gap-2 rounded-lg p-1 shadow-sm">
+          <div className="flex gap-1 md:gap-2 rounded-lg p-1 shadow-sm flex-wrap justify-center md:justify-start">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="relative px-1 md:px-2 py-1.5 md:py-2 text-sm md:text-base font-bold overflow-hidden group"
+                className="relative px-2 md:px-2 py-1.5 md:py-2 text-xs md:text-sm lg:text-base font-bold overflow-hidden group"
               >
                 <span className="rounded-lg absolute inset-0 flex items-center justify-center bg-white transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-full">
                   {link.label}
@@ -135,33 +135,33 @@ const Footer = () => {
           </div>
       
 
-            <div className="flex items-center gap-4 justify-end">
-              <span className="font-bold text-[#161616]">Follow us</span>
-              <div className="flex gap-3">
+            <div className="flex items-center gap-2 md:gap-4 justify-center md:justify-end">
+              <span className="font-bold text-[#161616] text-sm md:text-base">Follow us</span>
+              <div className="flex gap-2 md:gap-3">
                 {[lineked_in, tiktok, instagram, youtube].map((Icon, idx) => (
-                  <a key={idx} href="#" className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-[#161616] hover:scale-110 hover:text-white transition-all">
-                    <img src={Icon} alt="social icon" className="w-5 h-5" />
+                  <a key={idx} href="#" className="w-8 h-8 md:w-10 md:h-10 bg-white rounded-full flex items-center justify-center text-[#161616] hover:scale-110 hover:text-white transition-all">
+                    <img src={Icon} alt="social icon" className="w-4 h-4 md:w-5 md:h-5" />
                   </a>
                 ))}
               </div>
             </div>
             
-            <div className="flex gap-8 text-xs text-[#161616]/60 mt-4 justify-end">
+            <div className="flex gap-4 md:gap-8 text-xs text-[#161616]/60 mt-2 md:mt-4 justify-center md:justify-end">
                 <span>© {currentYear} Get Hyped</span>
                 <span className='hover:text-[#FA5424]'> © Design by Dylan</span>
             </div>
           </div>
 
-          <div className="text-[#161616] text-right md:w-64 mt-10">
-            <div className="mb-6">
+          <div className="text-[#161616] text-center md:text-right md:w-64 mt-6 md:mt-10 order-2">
+            <div className="mb-4 md:mb-6">
               <h4 className="font-bold mb-1">Contact</h4>
-              <a href="mailto:info@gethyped.nl" className="block hover:text-[#FA5424]">info@gethyped.nl</a>
-              <a href="tel:+31615337496" className="block hover:text-[#FA5424]">+31 6 1533 7496</a>
+              <a href="mailto:info@gethyped.nl" className="block hover:text-[#FA5424] text-sm md:text-base">info@gethyped.nl</a>
+              <a href="tel:+31615337496" className="block hover:text-[#FA5424] text-sm md:text-base">+31 6 1533 7496</a>
             </div>
             
-            <div className="mb-6">
+            <div className="mb-4 md:mb-6">
               <h4 className="font-bold mb-1">Adres</h4>
-              <p className="leading-tight hover:text-[#FA5424] cursor-pointer">
+              <p className="leading-tight hover:text-[#FA5424] cursor-pointer text-sm md:text-base">
                 Beltrumsestraat 6,<br />
                 7141 AL Groenlo
               </p>
@@ -170,9 +170,9 @@ const Footer = () => {
             <a href="/privacy" className="text-xs opacity-60 hover:text-[#FA5424] cursor-pointer">Privacyvoorwaarden</a>
           </div>
 
-          <div className="absolute -top-12 right-12 w-24 h-24 bg-[#E8B9D6] rounded-full flex items-center justify-center border-2 border-dashed border-black animate-spin-slow">
+          <div className="absolute -top-8 md:-top-12 right-4 md:right-12 w-16 h-16 md:w-24 md:h-24 bg-[#E8B9D6] rounded-full flex items-center justify-center border-2 border-dashed border-black animate-spin-slow order-1 md:order-3">
              <div className="text-center font-bold leading-none">
-                <div className="text-xl">GH</div>
+                <div className="text-sm md:text-xl">GH</div>
              </div>
           </div>
         </div>

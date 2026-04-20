@@ -51,25 +51,25 @@ const Expertises = () => {
   };
 
   return (
-    <section ref={containerRef} className="px-8 pb-24 relative">
+    <section ref={containerRef} className="px-4 md:px-8 pb-12 md:pb-24 relative">
       <div className="max-w-[1400px] mx-auto">
         <div className="flex flex-col">
           {expertises.map((exp, idx) => (
             <div 
               key={idx} 
-              className="expertise-slide sticky top-0 h-screen flex items-center justify-center"
+              className="expertise-slide lg:sticky lg:top-0 lg:h-screen flex items-center justify-center py-8 lg:py-0"
               style={{ perspective: '1000px' }} 
             >
-              <div className={`expertise-wrap w-full h-[80vh] ${colorClasses[exp.color]} rounded-3xl p-8 shadow-2xl flex relative overflow-hidden`}>
+              <div className={`expertise-wrap w-full ${colorClasses[exp.color]} rounded-2xl lg:rounded-3xl p-4 md:p-8 shadow-2xl flex flex-col lg:flex-row relative overflow-hidden`}>
                 
-                <div className="flex flex-col justify-between items-start mb-6 w-1/2">
-                  <div className={`text-sm text-black uppercase tracking-wide font-semibold rounded-lg ${idx === 0 ? "bg-[#EAE4D8]" : "bg-white/50"} p-2`}>
+                <div className="flex flex-col justify-between items-start mb-4 md:mb-6 w-full lg:w-1/2">
+                  <div className={`text-xs md:text-sm text-black uppercase tracking-wide font-semibold rounded-lg ${idx === 0 ? "bg-[#EAE4D8]" : "bg-white/50"} p-2`}>
                     Expertise
                   </div>
-                  <h2 className="text-7xl mt-2 font-semibold">{exp.title}</h2>
-                  <div className='w-80'>
-                    <h3 className="text-xl font-semibold mb-3">{exp.subtitle}</h3>
-                    <p className="mb-6 font-medium">{exp.description}</p>
+                  <h2 className="text-3xl md:text-5xl lg:text-7xl mt-2 font-semibold">{exp.title}</h2>
+                  <div className='w-full md:w-80 mt-4'>
+                    <h3 className="text-lg md:text-xl font-semibold mb-2 md:mb-3">{exp.subtitle}</h3>
+                    <p className="mb-4 md:mb-6 font-medium text-sm md:text-base">{exp.description}</p>
 
                   <Button
                     text={`Meer over ${exp.title.toLowerCase()}`} 
@@ -83,11 +83,11 @@ const Expertises = () => {
                   </div>
                 </div>
 
-                <div className='flex flex-1 justify-end items-center gap-8'>
-                  <div className="font-bold text-black/10 text-[8rem] absolute right-10 -top-6 select-none">
+                <div className='flex flex-1 justify-center lg:justify-end items-center gap-4 md:gap-8 mt-4 lg:mt-0'>
+                  <div className="font-bold text-black/10 text-5xl md:text-7xl lg:text-[8rem] absolute right-4 lg:right-10 top-2 lg:-top-6 select-none">
                     {exp.number}
                   </div>
-                  <div className="w-[240px] h-[350px] mt-12 border-8 border-[#FA5424] rounded-3xl rotate-[3deg] z-10 overflow-hidden shadow-xl">
+                  <div className="w-[180px] md:w-[240px] h-[250px] md:h-[350px] mt-8 md:mt-12 border-4 md:border-8 border-[#FA5424] rounded-2xl rotate-[3deg] z-10 overflow-hidden shadow-xl">
                     <video muted loop playsInline autoPlay src={exp.video} className="h-full w-full object-cover" />
                   </div>
                 </div>
